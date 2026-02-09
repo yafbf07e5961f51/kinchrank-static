@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WCA Profile</title>
+
+  <!-- Bootstrap + site (same as persons.html) -->
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="/assets/app/site.css">
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand">WCA Statistics</a>
+      </div>
+      <ul class="nav navbar-nav navbar-right">
+
+        <li class="dropdown active" id="kinchDropdown">
+          <a href="javascript:void(0)" id="kinchDropdownToggle"
+            class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">
+            Kinch <span class="caret"></span>
+          </a>
+
+          <ul class="dropdown-menu" id="kinchDropdownMenu">
+            <li class="active"><a href="/persons.html">Persons</a></li>
+            <li><a href="/countries.html">Countries</a></li>
+            <li><a href="/continents.html">Continents</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- language form placeholder (optional). If you later implement lang, keep same id for main.js -->
+    <form id="formLang" class="form form-inline" style="display:none">
+      <select name="lang" id="selectLang"></select>
+    </form>
+
+    <!-- PHP profile.php equivalent will be rendered here -->
+    <div id="personRoot">
+      <div class="text-center" style="padding: 30px 0;">
+        Loading...
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <span class="pull-left copyright">&copy; Cuber.Pro</span>
+    <span class="pull-right last-update">Last Update: <span id="lastUpdate">-</span></span>
+  </div>
+</footer>
+
+<!-- JS deps: jQuery + bootstrap + your main.js (same as persons.html) -->
+<script src="/assets/bootstrap/js/jquery.js"></script>
+<script src="/assets/bootstrap/js/tooltip.js"></script>
+<script src="/assets/bootstrap/js/dropdown.js"></script>
+<script src="/assets/app/js/main.js"></script>
+
+<!-- Page script (create this; it should read ?i=2010YAMA04 etc.) -->
+<script src="/assets/app/js/person-page.js"></script>
+
+<script>
+(function(){
+  const li = document.getElementById("kinchDropdown");
+  const btn = document.getElementById("kinchDropdownToggle");
+  const menu = document.getElementById("kinchDropdownMenu");
+  if (!li || !btn || !menu) return;
+
+  function close() {
+    li.classList.remove("open"); // bootstrap3は open クラスで開閉
+    btn.setAttribute("aria-expanded", "false");
+  }
+  function toggle() {
+    const isOpen = li.classList.contains("open");
+    if (isOpen) close();
+    else {
+      li.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggle();
+  });
+
+  // メニュー外をクリックしたら閉じる
+  document.addEventListener("click", close);
+
+  // ESCで閉じる
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+  });
+})();
+</script>
+
+</body>
+</html>

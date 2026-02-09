@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kinch Rank - Persons</title>
+
+  <!-- Bootstrap + site -->
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="/assets/app/site.css">
+  <!-- flags cssは country.less 側で見てる想定。country.lessの中身次第で追加が必要なら後で足します -->
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand">WCA Statistics</a>
+      </div>
+      <ul class="nav navbar-nav navbar-right">
+
+        <li class="dropdown active" id="kinchDropdown">
+          <a href="javascript:void(0)" id="kinchDropdownToggle"
+            class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">
+            Kinch <span class="caret"></span>
+          </a>
+
+          <ul class="dropdown-menu" id="kinchDropdownMenu">
+            <li class="active"><a href="/persons.html">Persons</a></li>
+            <li><a href="/countries.html">Countries</a></li>
+            <li><a href="/continents.html">Continents</a></li>
+          </ul>
+        </li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- (言語切替フォームは一旦固定でもOK。必要なら後で) -->
+    <form class="form form-inline" id="kinchPersonForm">
+      <div class="form-group">
+        <label for="kinchRegionId">Region</label>
+        <select name="regionId" id="kinchRegionId" class="form-control"></select>
+      </div>
+
+      <div class="form-group">
+        <label for="kinchGender">Gender</label>
+        <select id="kinchGender" name="gender" class="form-control">
+          <option value="a">All</option>
+          <option value="m">Male</option>
+          <option value="f">Female</option>
+          <option value="o">Other</option>
+          <option value="">Unknown</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="kinchShow">Show</label>
+        <select id="kinchShow" name="show" class="form-control">
+          <option value="100">100 Persons</option>
+          <option value="1000">1000 Persons</option>
+          <option value="all">All Persons</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+    <div id="pagerTop" class="text-center"></div>
+
+    <div class="table-responsive">
+      <table class="table table-condensed table-bordered vertical-center" id="personsTable">
+        <thead>
+          <tr class="info" id="personsHeadRow">
+            <!-- JS -->
+          </tr>
+        </thead>
+        <tbody id="personsTbody">
+          <!-- JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="pagerBottom" class="text-center"></div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <span class="pull-left copyright">&copy; Cuber.Pro</span>
+    <span class="pull-right last-update">Last Update: <span id="lastUpdate">-</span></span>
+  </div>
+</footer>
+
+<!-- JS deps: jQuery + bootstrap + your main.js -->
+<script src="/assets/bootstrap/js/jquery.js"></script>
+<script src="/assets/bootstrap/js/tooltip.js"></script>
+<script src="/assets/bootstrap/js/dropdown.js"></script>
+<script src="/assets/app/js/main.js"></script>
+
+<!-- Our page script -->
+<script src="/assets/app/js/kinch-persons-page.js"></script>
+
+<script>
+(function(){
+  const li = document.getElementById("kinchDropdown");
+  const btn = document.getElementById("kinchDropdownToggle");
+  const menu = document.getElementById("kinchDropdownMenu");
+  if (!li || !btn || !menu) return;
+
+  function close() {
+    li.classList.remove("open"); // bootstrap3は open クラスで開閉
+    btn.setAttribute("aria-expanded", "false");
+  }
+  function toggle() {
+    const isOpen = li.classList.contains("open");
+    if (isOpen) close();
+    else {
+      li.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggle();
+  });
+
+  // メニュー外をクリックしたら閉じる
+  document.addEventListener("click", close);
+
+  // ESCで閉じる
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+  });
+})();
+</script>
+
+
+</body>
+</html>

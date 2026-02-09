@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kinch Rank - Continents</title>
+
+  <link rel="stylesheet" href="/assets/bootstrap/bootstrap.css">
+  <link rel="stylesheet" href="/assets/app/site.css">
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand">WCA Statistics</a>
+      </div>
+
+      <ul class="nav navbar-nav navbar-right">
+
+        <li class="dropdown active" id="kinchDropdown">
+          <a href="javascript:void(0)" id="kinchDropdownToggle"
+             class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">
+            Kinch <span class="caret"></span>
+          </a>
+          <ul class="dropdown-menu" id="kinchDropdownMenu">
+            <li><a href="/persons.html">Persons</a></li>
+            <li><a href="/countries.html">Countries</a></li>
+            <li class="active"><a href="/continents.html">Continents</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <form class="form form-inline" id="kinchContinentForm">
+      <div class="form-group">
+        <label for="kinchGender">Gender</label>
+        <select id="kinchGender" name="gender" class="form-control">
+          <option value="a">All</option>
+          <option value="m">Male</option>
+          <option value="f">Female</option>
+          <option value="o">Other</option>
+          <option value="">Unknown</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+    <div class="table-responsive">
+      <table class="table table-condensed table-bordered vertical-center" id="continentsTable">
+        <thead>
+          <tr class="info" id="continentsHeadRow"></tr>
+        </thead>
+        <tbody id="continentsTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <span class="pull-left copyright">&copy; Cuber.Pro</span>
+    <span class="pull-right last-update">Last Update: <span id="lastUpdate">-</span></span>
+  </div>
+</footer>
+
+<script src="/assets/bootstrap/js/jquery.js"></script>
+<script src="/assets/bootstrap/js/tooltip.js"></script>
+
+<script src="/assets/app/js/main.js"></script>
+<script src="/assets/app/js/kinch-continents-page.js"></script>
+
+<script>
+(function(){
+  const li = document.getElementById("kinchDropdown");
+  const btn = document.getElementById("kinchDropdownToggle");
+  const menu = document.getElementById("kinchDropdownMenu");
+  if (!li || !btn || !menu) return;
+
+  function close() {
+    li.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+  }
+  function toggle() {
+    const isOpen = li.classList.contains("open");
+    if (isOpen) close();
+    else {
+      li.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+    }
+  }
+  btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); toggle(); });
+  document.addEventListener("click", close);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+})();
+</script>
+
+</body>
+</html>
